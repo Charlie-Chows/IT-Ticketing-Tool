@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>StacklyTix | Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sidebar-width: 280px;
+            --primary: #2563eb;
+            --primary-light: #7c3aed;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.1);
+            --radius-sm: 14px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+            min-height: 100dvh;
+            position: relative;
+        }
+
+        /* ========== DESKTOP SIDEBAR ========== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .sidebar-header {
+            padding: 28px 20px 24px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-header p {
+            font-size: 0.78rem;
+            opacity: 0.65;
+            margin-top: 2px;
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 20px;
+            margin: 2px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.78);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .nav-item i {
+            width: 22px;
+            font-size: 1.15rem;
+            text-align: center;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background: rgba(124, 58, 237, 0.35);
+            color: #fff;
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+        }
+
+        .nav-item:active {
+            transform: scale(0.97);
+            transition: transform 0.1s;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            padding: 16px 20px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fca5a5;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.95rem;
+            user-select: none;
+        }
+
+        .logout-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            transform: translateX(4px);
+        }
+
+        .logout-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px 24px 32px;
+            transition: margin var(--transition);
+            min-width: 0;
+            width: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            gap: 12px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 12px;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 10px;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .hamburger:hover {
+            background: #f1f5f9;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .user-greeting {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .user-greeting strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+            margin-left: auto;
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-header h1 i {
+            color: var(--primary-light);
+            font-size: 1.3rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* ========== SETTINGS GRID ========== */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .settings-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.25s, box-shadow 0.25s;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .settings-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .settings-card:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .settings-card:nth-child(3) {
+            animation-delay: 0.25s;
+        }
+
+        .settings-card:nth-child(4) {
+            animation-delay: 0.35s;
+        }
+
+        .settings-card:nth-child(5) {
+            animation-delay: 0.45s;
+        }
+
+        .settings-card:nth-child(6) {
+            animation-delay: 0.55s;
+        }
+
+        .settings-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .settings-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .settings-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .settings-card-header .icon-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .icon-notifications {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .icon-appearance {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .icon-security {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .icon-profile {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-system {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .settings-card-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f5f9;
+            gap: 16px;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .setting-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .setting-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .setting-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* ========== TOGGLE SWITCH ========== */
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .toggle-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .toggle {
+            width: 52px;
+            height: 28px;
+            background: #cbd5e1;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .toggle.active {
+            background: #7c3aed;
+            box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+        }
+
+        .toggle::after {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle.active::after {
+            transform: translateX(24px);
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle:active::after {
+            width: 26px;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #6d28d9;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        .btn-save {
+            margin-top: 20px;
+            width: 100%;
+            justify-content: center;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* ========== PROFILE SECTION ========== */
+        .profile-preview {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 0;
+        }
+
+        .profile-avatar-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-details h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .profile-details p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .profile-details .btn {
+            margin-top: 10px;
+        }
+
+        /* ========== 404 MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+        }
+
+        .modal-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 12px;
+        }
+
+        .modal-card p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .modal-close {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+        }
+
+        /* ========== MOBILE SIDEBAR ========== */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            max-width: 85vw;
+            height: 100vh;
+            height: 100dvh;
+            background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+            z-index: 1000;
+            transition: transform var(--transition);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-105%);
+            box-shadow: 8px 0 30px rgba(0, 0, 0, 0.4);
+            overflow-y: auto;
+        }
+
+        .mobile-sidebar.active {
+            transform: translateX(0);
+        }
+
+        .mobile-sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .mobile-sidebar-header h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .close-sidebar {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-sidebar:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-sidebar .sidebar-nav {
+            margin-top: 0;
+            padding: 16px 0;
+            flex: 1;
+        }
+
+        .mobile-sidebar .sidebar-nav .nav-item {
+            margin: 2px 10px;
+            padding: 14px 18px;
+            font-size: 1rem;
+        }
+
+        .mobile-sidebar .sidebar-footer {
+            position: relative;
+            bottom: auto;
+            margin-top: auto;
+            padding: 16px 18px 24px;
+            flex-shrink: 0;
+        }
+
+        .overlay-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .overlay-bg.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ========== TOAST NOTIFICATION ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            z-index: 3000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1100px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .main-content {
+                padding: 16px 18px 24px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 12px 14px 24px;
+                width: 100%;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .top-bar {
+                padding: 12px 16px;
+                border-radius: var(--radius-sm);
+                margin-bottom: 18px;
+            }
+
+            .user-greeting {
+                font-size: 0.82rem;
+                gap: 8px;
+            }
+
+            .user-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+
+            .settings-card {
+                padding: 18px;
+                border-radius: var(--radius-md);
+            }
+
+            .page-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 8px 8px 20px;
+            }
+
+            .top-bar {
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+
+            .hamburger {
+                font-size: 1.4rem;
+            }
+
+            .user-greeting {
+                font-size: 0.78rem;
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+
+            .settings-card {
+                padding: 14px;
+                border-radius: var(--radius-sm);
+            }
+
+            .settings-card-header h3 {
+                font-size: 0.95rem;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .toggle-wrapper {
+                align-self: flex-end;
+            }
+
+            .profile-preview {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-details {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .settings-grid {
+                gap: 12px;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 861px) {
+            .mobile-sidebar {
+                transform: translateX(-105%) !important;
+            }
+
+            .overlay-bg {
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar" id="desktopSidebar">
+            <div class="sidebar-header">
+                <h2>⚡ StacklyTix</h2>
+                <p>Admin Console</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="admin-tickets.html" class="nav-item"><i class="fas fa-ticket-alt"></i> Tickets</a>
+                <a href="admin-analytics.html" class="nav-item"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="admin-users.html" class="nav-item"><i class="fas fa-users"></i> Users</a>
+                <a href="admin-settings.html" class="nav-item active"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="logout-btn" id="desktopLogout"><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+                <div class="top-bar-right">
+                    <div class="user-greeting">
+                        <span>Hello,</span> <strong id="greetingName">Admin</strong> <span>👋</span>
+                    </div>
+                    <div class="user-avatar" id="userAvatar">A</div>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <h1><i class="fas fa-sliders-h"></i> Settings</h1>
+                <p>Manage your account preferences, notifications, and system configuration.</p>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Profile Card -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="icon-circle icon-profile"><i class="fas fa-user"></i></div>
+                        <h3>Profile</h3>
+                    </div>
+                    <div class="profile-preview">
+                        <div class="profile-avatar-large" id="profileAvatarLarge">A</div>
+                        <div class="profile-details">
+                            <h4 id="profileName">Admin User</h4>
+                            <p id="profileEmail">admin@stacklytix.com</p>
+                            <button class="btn btn-outline" onclick="show404()"><i class="fas fa-pen"></i> Edit
+                                Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Info Card -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="icon-circle icon-system"><i class="fas fa-server"></i></div>
+                        <h3>System Information</h3>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Version</h4>
+                            <p>StacklyTix v2.4.1</p>
+                        </div>
+                        <span style="color:#10b981; font-weight:700;">Up to date</span>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Last Backup</h4>
+                            <p>June 14, 2026 at 03:00 AM</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="show404()"><i class="fas fa-download"></i>
+                            Backup</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Storage Usage</h4>
+                            <p>2.4 GB of 10 GB used</p>
+                        </div>
+                        <span style="color:#f59e0b; font-weight:700;">24%</span>
+                    </div>
+                </div>
+
+                <!-- Notifications Card -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="icon-circle icon-notifications"><i class="fas fa-bell"></i></div>
+                        <h3>Notifications</h3>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email alerts for new tickets</h4>
+                            <p>Receive an email whenever a new ticket is created.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">On</span>
+                            <div class="toggle active" data-setting="email-alerts"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>SLA breach notifications</h4>
+                            <p>Get notified when a ticket is about to breach its SLA.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">On</span>
+                            <div class="toggle active" data-setting="sla-breach"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Weekly digest report</h4>
+                            <p>Receive a summary of all ticket activity every Monday.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">Off</span>
+                            <div class="toggle" data-setting="weekly-digest"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-save" onclick="show404()"><i class="fas fa-save"></i> Save
+                        Preferences</button>
+                </div>
+
+                <!-- Appearance Card -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="icon-circle icon-appearance"><i class="fas fa-palette"></i></div>
+                        <h3>Appearance</h3>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Dark mode</h4>
+                            <p>Switch to a darker color scheme for low-light environments.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">Off</span>
+                            <div class="toggle" data-setting="dark-mode"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Compact view</h4>
+                            <p>Reduce spacing to fit more content on screen.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">Off</span>
+                            <div class="toggle" data-setting="compact-view"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-save" onclick="show404()"><i class="fas fa-save"></i> Save
+                        Preferences</button>
+                </div>
+
+                <!-- Security Card -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <div class="icon-circle icon-security"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Security</h3>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Two-factor authentication</h4>
+                            <p>Add an extra layer of security to your account.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">Off</span>
+                            <div class="toggle" data-setting="2fa"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Session timeout</h4>
+                            <p>Automatically log out after 30 minutes of inactivity.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">On</span>
+                            <div class="toggle active" data-setting="session-timeout"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Login notifications</h4>
+                            <p>Get alerted when someone logs into your account.</p>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label">On</span>
+                            <div class="toggle active" data-setting="login-notify"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-save" onclick="show404()"><i class="fas fa-save"></i> Save
+                        Preferences</button>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="settings-card full-width" style="border: 2px solid #fecaca;">
+                    <div class="settings-card-header">
+                        <div class="icon-circle icon-security"><i class="fas fa-exclamation-triangle"></i></div>
+                        <h3>Danger Zone</h3>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Reset all settings</h4>
+                            <p>Revert all settings to their default values. This action cannot be undone.</p>
+                        </div>
+                        <button class="btn btn-danger" onclick="show404()"><i class="fas fa-undo"></i> Reset</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Delete account data</h4>
+                            <p>Permanently remove all your data from the system.</p>
+                        </div>
+                        <button class="btn btn-danger" onclick="show404()"><i class="fas fa-trash"></i> Delete</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 404 Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <div class="modal-icon"><i class="fas fa-exclamation-circle"></i></div>
+            <h2>404</h2>
+            <p>Oops! The page you're looking for doesn't exist or is still under construction.</p>
+            <button class="modal-close" onclick="closeModal()">Got it</button>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <h2>⚡ StacklyTix</h2>
+            <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="admin.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="admin-tickets.html" class="nav-item"><i class="fas fa-ticket-alt"></i> Tickets</a>
+            <a href="admin-analytics.html" class="nav-item"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="admin-users.html" class="nav-item"><i class="fas fa-users"></i> Users</a>
+            <a href="admin-settings.html" class="nav-item active"><i class="fas fa-cog"></i> Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="logout-btn" id="mobileLogout"><i class="fas fa-sign-out-alt"></i> Logout</div>
+        </div>
+    </div>
+    <div class="overlay-bg" id="overlayBg"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function () {
+            // User data
+            const userName = (localStorage.getItem('stackly_username') || 'Admin').trim();
+            const displayName = userName.charAt(0).toUpperCase() + userName.slice(1);
+            const avatarLetter = userName.charAt(0).toUpperCase();
+
+            document.getElementById('greetingName').innerText = displayName;
+            document.getElementById('userAvatar').innerText = avatarLetter;
+
+            // Update profile card
+            document.getElementById('profileAvatarLarge').innerText = avatarLetter;
+            document.getElementById('profileName').innerText = displayName + ' User';
+            document.getElementById('profileEmail').innerText = (userName.toLowerCase()) + '@stacklytix.com';
+
+            // Logout
+            function logout() {
+                localStorage.removeItem('stackly_username');
+                window.location.href = 'index.html';
+            }
+            document.getElementById('desktopLogout').addEventListener('click', logout);
+            document.getElementById('mobileLogout').addEventListener('click', logout);
+
+            // 404 Modal functions
+            window.show404 = function (e) {
+                if (e) e.preventDefault();
+                document.getElementById('modalOverlay').classList.add('active');
+            };
+            window.closeModal = function () {
+                document.getElementById('modalOverlay').classList.remove('active');
+            };
+            document.getElementById('modalOverlay').addEventListener('click', function (e) {
+                if (e.target === this) closeModal();
+            });
+
+            // Toast function (used by toggles)
+            window.showToast = function (message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(toast._timeout);
+                toast._timeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            };
+
+            // Toggle switches (remain functional, not 404)
+            document.querySelectorAll('.toggle').forEach(toggle => {
+                toggle.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    const wrapper = this.closest('.toggle-wrapper');
+                    const label = wrapper ? wrapper.querySelector('.toggle-label') : null;
+                    if (label) {
+                        label.textContent = this.classList.contains('active') ? 'On' : 'Off';
+                    }
+                    const setting = this.getAttribute('data-setting');
+                    if (setting === 'dark-mode') {
+                        showToast(this.classList.contains('active') ? 'Dark mode enabled (demo)' : 'Dark mode disabled');
+                    } else if (setting === '2fa') {
+                        showToast(this.classList.contains('active') ? '2FA enabled (demo)' : '2FA disabled');
+                    } else {
+                        showToast('Setting updated!');
+                    }
+                });
+            });
+
+            // Mobile sidebar
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileSidebar = document.getElementById('mobileSidebar');
+            const overlayBg = document.getElementById('overlayBg');
+            const closeSidebar = document.getElementById('closeSidebar');
+
+            function openSidebar() {
+                mobileSidebar.classList.add('active');
+                overlayBg.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebarFunc() {
+                mobileSidebar.classList.remove('active');
+                overlayBg.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            hamburger.addEventListener('click', openSidebar);
+            closeSidebar.addEventListener('click', closeSidebarFunc);
+            overlayBg.addEventListener('click', closeSidebarFunc);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (mobileSidebar.classList.contains('active')) closeSidebarFunc();
+                    if (document.getElementById('modalOverlay').classList.contains('active')) closeModal();
+                }
+            });
+
+            const mobileLinks = mobileSidebar.querySelectorAll('.nav-item');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    setTimeout(closeSidebarFunc, 150);
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 861) {
+                    closeSidebarFunc();
+                }
+            });
+
+            console.log('✅ StacklyTix Settings — Sidebar links normal, action buttons go to 404');
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>StacklyTix | Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            background: url('./assets/bg.webp') no-repeat center center/cover;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            z-index: 0;
+        }
+
+        .auth-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 520px;
+            margin: 20px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            padding: 40px 36px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo h2 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed, #f59e0b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            color: #475569;
+            margin-top: 6px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .custom-select {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .select-trigger {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            margin-top: 8px;
+            display: none;
+            z-index: 10;
+        }
+
+        .select-dropdown.show {
+            display: block;
+        }
+
+        .select-option {
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        .select-option:hover {
+            background: #f1f5f9;
+            color: #7c3aed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .login-prompt {
+            text-align: center;
+            margin-top: 24px;
+            color: #475569;
+        }
+
+        .login-prompt a {
+            color: #7c3aed;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .password-match {
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .valid {
+            color: #10b981;
+        }
+
+        .invalid {
+            color: #ef4444;
+        }
+
+        @media (max-width: 550px) {
+            .auth-card {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">
+                <h2>⚡ StacklyTix</h2>
+                <p>Create your free account</p>
+            </div>
+            <form id="signupForm">
+                <div class="input-group">
+                    <label>👤 Full name</label>
+                    <input type="text" id="fullname" class="input-field" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>📧 Email address</label>
+                    <input type="email" id="email" class="input-field" placeholder="hello@stacklytix.com" required>
+                </div>
+                <div class="input-group">
+                    <label>🔒 Password</label>
+                    <input type="password" id="signup-password" class="input-field"
+                        placeholder="Create a strong password" required>
+                </div>
+                <div class="input-group">
+                    <label>✓ Confirm password</label>
+                    <input type="password" id="confirm-password" class="input-field" placeholder="Confirm your password"
+                        required>
+                    <div id="password-match-msg" class="password-match"></div>
+                </div>
+                <div class="input-group">
+                    <label>👥 Role</label>
+                    <div class="custom-select" id="roleSelect">
+                        <div class="select-trigger">
+                            <span>Admin</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="select-dropdown">
+                            <div class="select-option" data-value="admin">Admin</div>
+                            <div class="select-option" data-value="user">User</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="roleInput" value="admin">
+                </div>
+                <button type="submit" class="btn-primary">Sign Up →</button>
+                <div class="login-prompt">
+                    Already have an account? <a href="login.html">Log in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Password match
+        const pwd = document.getElementById('signup-password');
+        const confirmPwd = document.getElementById('confirm-password');
+        const msgDiv = document.getElementById('password-match-msg');
+        function checkMatch() {
+            if (pwd.value === confirmPwd.value && pwd.value !== '') {
+                msgDiv.innerHTML = '✓ Passwords match';
+                msgDiv.className = 'password-match valid';
+            } else if (confirmPwd.value !== '') {
+                msgDiv.innerHTML = '✗ Passwords do not match';
+                msgDiv.className = 'password-match invalid';
+            } else {
+                msgDiv.innerHTML = '';
+            }
+        }
+        pwd.addEventListener('input', checkMatch);
+        confirmPwd.addEventListener('input', checkMatch);
+
+        // Custom dropdown
+        const selectContainer = document.getElementById('roleSelect');
+        const trigger = selectContainer.querySelector('.select-trigger');
+        const dropdown = selectContainer.querySelector('.select-dropdown');
+        const options = selectContainer.querySelectorAll('.select-option');
+        const roleInput = document.getElementById('roleInput');
+        trigger.addEventListener('click', () => dropdown.classList.toggle('show'));
+        options.forEach(opt => {
+            opt.addEventListener('click', () => {
+                const val = opt.getAttribute('data-value');
+                trigger.querySelector('span:first-child').innerText = opt.innerText;
+                roleInput.value = val;
+                dropdown.classList.remove('show');
+            });
+        });
+        document.addEventListener('click', (e) => {
+            if (!selectContainer.contains(e.target)) dropdown.classList.remove('show');
+        });
+
+        // On submit, redirect to login page (demo)
+        const signupForm = document.getElementById('signupForm');
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (pwd.value !== confirmPwd.value) {
+                alert("Passwords do not match!");
+                return;
+            }
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+
+</html>

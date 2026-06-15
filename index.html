@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StacklyTix | IT Service Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <div class="scroll-progress"></div>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="index.html" class="logo">⚡ StacklyTix</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="login.html" class="btn btn-primary" id="loginBtn">Login</a>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </nav>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-login"><a href="login.html" class="btn-mobile-login">Login</a></div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="tag">⚡ Modern IT Service Management</span>
+                    <h1>Streamline Every IT Ticket With Intelligent Automation</h1>
+                    <p>Empower your support teams with powerful ticket tracking, SLA monitoring, asset management,
+                        analytics, and workflow automation designed for modern enterprises.</p>
+                    <div class="hero-buttons">
+                        <a href="404.html" class="btn btn-primary">Start Free Trial</a>
+                        <a href="404.html" class="btn btn-outline">Watch Demo</a>
+                    </div>
+                </div>
+                <div class="hero-image"><img src="./assets/hero.webp" alt="Dashboard Preview" width="700" height="500">
+                </div>
+            </div>
+        </section>
+
+        <section class="trusted">
+            <div class="container">
+                <h2>Trusted By Leading Organizations</h2>
+                <div class="company-grid">
+                    <div class="company-card">Microsoft</div>
+                    <div class="company-card">Amazon</div>
+                    <div class="company-card">Infosys</div>
+                    <div class="company-card">Wipro</div>
+                    <div class="company-card">Accenture</div>
+                    <div class="company-card">IBM</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="challenges">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Common Support Challenges We Solve</h2>
+                    <p>Eliminate bottlenecks and improve CSAT.</p>
+                </div>
+                <div class="challenge-grid">
+                    <div class="challenge-card">
+                        <h3>⏱ Missed SLAs</h3>
+                        <p>Automatically track and escalate critical tickets.</p>
+                    </div>
+                    <div class="challenge-card">
+                        <h3>📊 Poor Visibility</h3>
+                        <p>Gain complete insight into support operations.</p>
+                    </div>
+                    <div class="challenge-card">
+                        <h3>🔄 Manual Processes</h3>
+                        <p>Reduce repetitive work using workflow automation.</p>
+                    </div>
+                    <div class="challenge-card">
+                        <h3>⚡ Slow Resolution</h3>
+                        <p>Route tickets instantly to the right teams.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Powerful Features</h2>
+                    <p>Everything your support teams need.</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🧠 Smart Ticket Routing</h3>
+                        <p>AI-based assignment & priority.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📈 SLA Monitoring</h3>
+                        <p>Real-time compliance dashboards.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📚 Knowledge Base</h3>
+                        <p>Self-service & article suggestions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⚙️ Workflow Automation</h3>
+                        <p>Custom automations for any process.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📊 Reports & Analytics</h3>
+                        <p>Data-driven decisions with live graphs.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🖥️ Asset Tracking</h3>
+                        <p>Complete IT inventory lifecycle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                </div>
+                <div class="workflow-grid">
+                    <div class="step"><span>01</span>
+                        <h3>Create Ticket</h3>
+                    </div>
+                    <div class="step"><span>02</span>
+                        <h3>Assign Team</h3>
+                    </div>
+                    <div class="step"><span>03</span>
+                        <h3>Track Progress</h3>
+                    </div>
+                    <div class="step"><span>04</span>
+                        <h3>Resolve Issue</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="analytics">
+            <div class="container analytics-grid">
+                <div class="analytics-content">
+                    <h2>Real-Time Insights & Advanced Reporting</h2>
+                    <p>Monitor ticket volume, team performance, SLA compliance and customer satisfaction.</p>
+                    <ul>
+                        <li>📊 Live dashboards</li>
+                        <li>📑 Custom reports</li>
+                        <li>🏆 Performance tracking</li>
+                        <li>🧠 Executive insights</li>
+                    </ul>
+                </div>
+                <div class="analytics-image"><img src="./assets/stats.webp" alt="Analytics dashboard" width="600"
+                        height="400"></div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <h2 class="counter" data-target="52000">0</h2>
+                    <p>Tickets Managed</p>
+                </div>
+                <div class="stat-card">
+                    <h2 class="counter" data-target="340">0</h2>
+                    <p>Enterprise Clients</p>
+                </div>
+                <div class="stat-card">
+                    <h2 class="counter" data-target="99">0</h2>
+                    <p>CSAT Score</p>
+                </div>
+                <div class="stat-card">
+                    <h2 class="counter" data-target="24">0</h2>
+                    <p>Support Availability</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Customers Say</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>“StacklyTix transformed our support operations. SLAs improved by 45%.”</p>
+                        <h4>— Sarah Johnson, CTO</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>“The automation engine saves us 20+ hours weekly. Game-changer!”</p>
+                        <h4>— David Williams, IT Director</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>“Intuitive, scalable, and incredible analytics. Highly recommend.”</p>
+                        <h4>— Emma Davis, Support Lead</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Flexible Pricing</h2>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>Starter</h3>
+                        <h2>$19</h2>
+                        <ul>
+                            <li>Up to 5 agents</li>
+                            <li>Email support</li>
+                            <li>Basic reporting</li>
+                        </ul><a href="404.html" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                    <div class="price-card featured">
+                        <h3>Professional</h3>
+                        <h2>$49</h2>
+                        <ul>
+                            <li>Unlimited agents</li>
+                            <li>Workflow automation</li>
+                            <li>Advanced analytics</li>
+                        </ul><a href="404.html" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                    <div class="price-card">
+                        <h3>Enterprise</h3>
+                        <h2>Custom</h2>
+                        <ul>
+                            <li>Dedicated support</li>
+                            <li>Custom integrations</li>
+                            <li>Advanced security</li>
+                        </ul><a href="404.html" class="btn btn-primary">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready To Transform Your IT Support?</h2>
+                <p>Join thousands of organizations using StacklyTix.</p><a href="404.html" class="btn btn-primary">Get
+                    Started →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>⚡ StacklyTix</h3>
+                <p>Intelligent IT service management platform.</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="404.html">Documentation</a></li>
+                    <li><a href="404.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <p>Privacy & Terms</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 StacklyTix. All Rights Reserved.</div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target, 10);
+                    let current = 0;
+                    const increment = target / 80;
+                    const update = () => {
+                        if (current < target) {
+                            current += increment;
+                            el.innerText = Math.floor(current);
+                            requestAnimationFrame(update);
+                        } else {
+                            el.innerText = target.toLocaleString() + (target > 200 ? '+' : '%');
+                        }
+                    };
+                    update();
+                    obs.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObserver.observe(c));
+    </script>
+</body>
+
+</html>
